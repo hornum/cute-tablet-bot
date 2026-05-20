@@ -2,8 +2,9 @@ from aiogram import Router, F
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message, CallbackQuery
 
+from app.bot.handlers.utils import show_medicine_card
 from app.bot.states import AddMedicine, EditMedicine
-from app.service.medicine_service import edit_med_and_reminder, toggle_med_status, get_reminder_with_time
+from app.service.medicine_service import edit_med_and_reminder, toggle_med_status, toggle_snooze_today
 import app.bot.keyboards as kb
 from app.service.reminder_service import get_time_without_sec, delete_all_reminders
 
@@ -24,7 +25,7 @@ async def on_edit_times(callback: CallbackQuery, state: FSMContext):
     await state.clear()
     await state.update_data(med_id=med_id, times=[], editing=True)
     await state.set_state(AddMedicine.waiting_for_time)
-    await callback.message.edit_text("Введите новое время приёма в формате ЧЧ:ММ:")
+    await callback.message.edit_text("Введите новое время приёма в формате ЧЧ:ММ")
     await callback.answer()
 
 @router.callback_query(F.data.startswith("change:"))
@@ -63,15 +64,14 @@ async def edit_medicine(message: Message, state: FSMContext):
 async def on_change_active_status(callback: CallbackQuery):
     med_id = int(callback.data.split(":")[1])
     await toggle_med_status(med_id)
-    med_with_time = await get_reminder_with_time(med_id)
-    times_str = ", ".join(r for r in med_with_time["times"])
-    med_status_str = "Включены ✅" if med_with_time["is_active"] else "Отключены ❌"
-    await callback.message.edit_text(
-        text=f"Что хотите сделать?\n\n"
-             f"Название: {med_with_time['name']}\n"
-             f"Дозировка: {med_with_time['dosage']}\n"
-             f"Время приёма: {times_str}\n"
-             f"Статус напоминаний: {med_status_str}",
-        reply_markup=kb.medicines_actions_kb(med_id, med_with_time["is_active"])
-    )
+    await show_medicine_card(callback, med_id)
     await callback.answer()
+
+
+@router.callback_query(F.data.startswith("toggle_snooze_today:"))
+async def on_toggle_snooze_today(callback: CallbackQuery):
+    med_id = int(callback.data.split(":")[1])
+    await toggle_snooze_today(med_id)
+    await show_medicine_card(callback, med_id)
+    await callback.answer()
+

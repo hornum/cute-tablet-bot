@@ -131,6 +131,7 @@ async def get_reminder_with_time(medicine_id: int) -> dict:
             "dosage": medicine.dosage,
             "times": output_times,
             "is_active": medicine.is_active,
+            "is_snoozed_today": medicine.is_snoozed_today,
         }
 
 async def edit_med_and_reminder(medicine_id: int, change_param: str, value: str) -> dict:
@@ -184,4 +185,10 @@ async def disable_user_meds(user_id: int) -> None:
             .values(is_active=False)
         )
 
+        await session.commit()
+
+async def toggle_snooze_today(med_id: int) -> None:
+    async with async_session_maker() as session:
+        medicine = await session.get(Medicine, med_id)
+        medicine.is_snoozed_today = not medicine.is_snoozed_today
         await session.commit()

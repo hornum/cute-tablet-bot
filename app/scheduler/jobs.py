@@ -2,7 +2,7 @@ from datetime import datetime, timezone, time
 
 from aiogram import Bot
 from aiogram.exceptions import TelegramForbiddenError
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import joinedload
 
 from app.bot.keyboards import pill_confirmation
@@ -69,6 +69,7 @@ async def check_reminders(bot: Bot) -> None:
                 Reminder.reminder_time == current_time,
                 Reminder.is_active == True,
                 Medicine.is_active == True,
+                Medicine.is_snoozed_today == False,
             )
         )
 
@@ -87,3 +88,9 @@ async def check_reminders(bot: Bot) -> None:
             reminder.last_sent_at = datetime.now(timezone.utc)
 
         await session.commit()
+
+async def reset_snoozed_today() -> None:
+    async with async_session_maker() as session:
+        await session.execute(update(Medicine).values(is_snoozed_today=False))
+        await session.commit()
+

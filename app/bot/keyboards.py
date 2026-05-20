@@ -31,16 +31,16 @@ def medicines_list_kb(medicines: list) -> InlineKeyboardMarkup:
 
     return InlineKeyboardMarkup(inline_keyboard=buttons)
 
-def medicines_actions_kb(med_id: int, is_active: bool) -> InlineKeyboardMarkup:
-    if is_active:
-        change_status_str = "Отключить напоминания ❌"
-    else:
-        change_status_str = "Включить напоминания ✅"
+def medicines_actions_kb(med_id: int, is_active: bool, is_snooze_today: bool) -> InlineKeyboardMarkup:
+    change_status_str = "❌ Отключить напоминания" if is_active else "Включить напоминания ✅"
+    snooze_today_str = "🔔 Отменить 'Не беспокоить'" if is_snooze_today else "🔕 Не беспокоить сегодня"
 
     return InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="Изменить напоминание", callback_data=f"edit_med:{med_id}")],
+        [InlineKeyboardButton(text="✏️ Изменить напоминание", callback_data=f"edit_med:{med_id}")],
 
         [InlineKeyboardButton(text=change_status_str, callback_data=f"change_active_status:{med_id}")],
+
+        [InlineKeyboardButton(text=snooze_today_str, callback_data=f"toggle_snooze_today:{med_id}")],
 
         [InlineKeyboardButton(text="Удалить таблетку", callback_data=f"delete:{med_id}"),
         InlineKeyboardButton(text="Назад к списку", callback_data=f"back_to_list")],
@@ -59,4 +59,5 @@ def change_menu_kb(med_id: int) -> InlineKeyboardMarkup:
         [InlineKeyboardButton(text="✏️ Название", callback_data=f"change:name:{med_id}"),],
         [InlineKeyboardButton(text="💊 Дозировку", callback_data=f"change:dosage:{med_id}")],
         [InlineKeyboardButton(text="⏰ Время приёма", callback_data=f"change:time:{med_id}")],
+        [InlineKeyboardButton(text="◀️ Назад", callback_data=f"med:{med_id}")],
     ])
