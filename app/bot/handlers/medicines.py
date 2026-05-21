@@ -85,6 +85,11 @@ async def process_medicine_time(message: Message, state: FSMContext):
 
     data = await state.get_data()
     times = data.get("times", [])
+
+    if output_time in times:
+        await message.answer(f"Время {output_time} уже добавлено! Введите другое время:")
+        return
+
     times.append(time_text)
     await state.update_data(times=times)
 
