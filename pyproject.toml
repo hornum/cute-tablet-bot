@@ -1,0 +1,41 @@
+[project]
+name = "cute-tablet-bot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "hornum", email = "a.chere.pnin@mail.ru" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "aiogram>=3.30.0",
+    "alembic>=1.19.1",
+    "apscheduler>=3.11.3",
+    "asyncpg>=0.31.0",
+    "loguru>=0.7.3",
+    "poethepoet>=0.48.0",
+    "pydantic>=2.13.4",
+    "pydantic-settings>=2.15.0",
+    "sqlalchemy>=2.0.52",
+]
+
+[project.scripts]
+cute-tablet-bot = "cute_tablet_bot:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.3.1",
+    "ruff>=0.16.5",
+]
+
+[tool.poe.tasks]
+up = "docker compose up -d"
+down = "docker compose down"
+build = "docker compose up -d --build"
+
+rev = "docker compose exec app alembic revision --autogenerate -m"
+migrate = "docker compose exec app alembic upgrade head"
