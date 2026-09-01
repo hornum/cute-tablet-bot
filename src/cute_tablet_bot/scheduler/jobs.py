@@ -5,10 +5,10 @@ from aiogram.exceptions import TelegramForbiddenError
 from sqlalchemy import select, update
 from sqlalchemy.orm import joinedload
 
-from app.bot.keyboards import pill_confirmation
-from app.db.models import Reminder, Medicine
-from app.db.session import async_session_maker
-from app.service.medicine_service import disable_user_meds
+from cute_tablet_bot.bot.keyboards import pill_confirmation
+from cute_tablet_bot.db.models import Reminder, Medicine
+from cute_tablet_bot.db.session import async_session_maker
+from cute_tablet_bot.service.medicine_service import disable_user_meds
 
 
 def get_time_without_secs() -> time:

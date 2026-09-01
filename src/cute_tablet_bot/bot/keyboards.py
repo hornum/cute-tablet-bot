@@ -1,5 +1,10 @@
 from aiogram.types import (InlineKeyboardButton, InlineKeyboardMarkup, ReplyKeyboardMarkup, KeyboardButton, )
 
+from cute_tablet_bot.config import settings
+
+
+snooze_minutes = settings.SNOOZE_MINS
+
 
 main_menu_kb = ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text="➕ Добавить таблетку"), KeyboardButton(text="Список таблеток")],
@@ -16,7 +21,10 @@ def pill_confirmation(reminder_id: int) -> InlineKeyboardMarkup:
         InlineKeyboardButton(text="❌ Пропустить приём", callback_data=f"skipped:{reminder_id}")
     ],
     [
-        InlineKeyboardButton(text="⏳ Отложить на 15 минут", callback_data=f"snooze:{reminder_id}")
+        InlineKeyboardButton(
+            text=f"⏳ Отложить на {snooze_minutes} минут",
+            callback_data=f"snooze:{reminder_id}"
+        )
     ]]
     )
 

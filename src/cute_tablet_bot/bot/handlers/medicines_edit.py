@@ -2,11 +2,11 @@ from aiogram import Router, F
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message, CallbackQuery
 
-from app.bot.handlers.utils import show_medicine_card
-from app.bot.states import AddMedicine, EditMedicine
-from app.service.medicine_service import edit_med_and_reminder, toggle_med_status, toggle_snooze_today
-import app.bot.keyboards as kb
-from app.service.reminder_service import get_time_without_sec, delete_all_reminders
+from cute_tablet_bot.bot.handlers.utils import show_medicine_card
+from cute_tablet_bot.bot.states import AddMedicine, EditMedicine
+from cute_tablet_bot.service.medicine_service import edit_med_and_reminder, toggle_med_status, toggle_snooze_today
+import cute_tablet_bot.bot.keyboards as kb
+from cute_tablet_bot.service.reminder_service import get_time_without_sec, delete_all_reminders
 
 
 router = Router()

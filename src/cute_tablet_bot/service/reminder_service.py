@@ -2,8 +2,8 @@ from datetime import time, datetime
 
 from sqlalchemy import delete
 
-from app.db.models import Reminder
-from app.db.session import async_session_maker
+from cute_tablet_bot.db.models import Reminder
+from cute_tablet_bot.db.session import async_session_maker
 
 
 def parse_reminder_time(time_to_remind: str) -> time:

@@ -1,6 +1,6 @@
 from sqlalchemy.orm import DeclarativeBase
 
-from app.config import settings
+from cute_tablet_bot.config import settings
 
 
 DATABASE_URL = settings.database_url

@@ -3,12 +3,12 @@ from aiogram.filters import Command, or_f
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message, ReplyKeyboardRemove, CallbackQuery
 
-from app.bot.handlers.utils import show_medicine_card
-from app.bot.states import AddMedicine
-from app.service.medicine_service import get_medicines_and_reminders_list, create_medicine_and_reminders, \
+from cute_tablet_bot.bot.handlers.utils import show_medicine_card
+from cute_tablet_bot.bot.states import AddMedicine
+from cute_tablet_bot.service.medicine_service import get_medicines_and_reminders_list, create_medicine_and_reminders, \
     is_less_than_10_reminders
-import app.bot.keyboards as kb
-from app.service.reminder_service import parse_reminder_time, add_reminders_to_medicine
+import cute_tablet_bot.bot.keyboards as kb
+from cute_tablet_bot.service.reminder_service import parse_reminder_time, add_reminders_to_medicine
 
 
 router = Router()

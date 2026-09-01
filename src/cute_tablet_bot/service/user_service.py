@@ -1,7 +1,7 @@
 from sqlalchemy import select
 
-from app.db.models import User
-from app.db.session import async_session_maker
+from cute_tablet_bot.db.models import User
+from cute_tablet_bot.db.session import async_session_maker
 
 
 async def create_user(tg_id: int, chat_id: int, username: str) -> User:

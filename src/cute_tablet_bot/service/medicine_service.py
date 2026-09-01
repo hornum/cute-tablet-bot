@@ -1,10 +1,10 @@
 from sqlalchemy import select, update
 from sqlalchemy.orm import joinedload
 
-from app.db.models import Medicine, Reminder
-from app.db.session import async_session_maker
-from app.service.reminder_service import parse_reminder_time, get_time_without_sec
-from app.service.user_service import get_user_or_raise
+from cute_tablet_bot.db.models import Medicine, Reminder
+from cute_tablet_bot.db.session import async_session_maker
+from cute_tablet_bot.service.reminder_service import parse_reminder_time, get_time_without_sec
+from cute_tablet_bot.service.user_service import get_user_or_raise
 
 
 async def create_medicine_and_reminder(

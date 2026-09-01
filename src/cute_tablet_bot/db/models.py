@@ -4,7 +4,7 @@ from typing import Optional
 from sqlalchemy import BigInteger, String, DateTime, func, ForeignKey, Boolean, Time
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.db.base import Base
+from cute_tablet_bot.db.base import Base
 
 
 class User(Base):

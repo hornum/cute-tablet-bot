@@ -2,8 +2,9 @@ from aiogram import F, Router
 
 from aiogram.types import CallbackQuery
 from datetime import datetime, timedelta, timezone
-from app.bot.instance import bot, scheduler
-from app.scheduler.jobs import resend_reminder
+from cute_tablet_bot.bot.instance import bot, scheduler
+from cute_tablet_bot.config import settings
+from cute_tablet_bot.scheduler.jobs import resend_reminder
 
 router = Router()
 

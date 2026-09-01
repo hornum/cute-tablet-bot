@@ -1,11 +1,11 @@
 import asyncio
 
-from app.bot.instance import bot, scheduler, dp
+from cute_tablet_bot.bot.instance import bot, scheduler, dp
 
-from app.config import settings as config
-from app.config import CHECK_REMINDERS_INTERVAL_SECS as CHECK_INTERVAL
-from app.bot.handlers import router
-from app.scheduler.jobs import check_reminders, reset_snoozed_today
+from cute_tablet_bot.config import settings as config
+from cute_tablet_bot.config import CHECK_REMINDERS_INTERVAL_SECS as CHECK_INTERVAL
+from cute_tablet_bot.bot.handlers import router
+from cute_tablet_bot.scheduler.jobs import check_reminders, reset_snoozed_today
 
 BOT_TOKEN = config.bot_token
 
