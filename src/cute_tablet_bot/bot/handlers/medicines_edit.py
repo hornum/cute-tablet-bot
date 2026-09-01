@@ -53,10 +53,13 @@ async def edit_medicine(message: Message, state: FSMContext):
 
     new_values_list = await edit_med_and_reminder(medicine_id=med_id, change_param=field_to_change, value=value)
 
-    await message.answer(text="Напоминание изменено!\n\n"
-                                 f"{new_values_list['name']}\n"
-                              f"{new_values_list['dosage']}"
-                              f"\n{get_time_without_sec(new_values_list['time'])}", reply_markup=kb.main_menu_kb)
+    await message.answer(
+        text=f"Напоминание изменено!\n\n"
+             f"{new_values_dict['name']}\n"
+             f"{new_values_dict['dosage']}\n"
+             f"{get_time_without_sec(new_values_dict['time'])}",
+        reply_markup=kb.main_menu_kb
+    )
     await state.clear()
 
 
